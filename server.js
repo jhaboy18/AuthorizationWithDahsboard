@@ -6,16 +6,16 @@ import { v2 as cloudinary } from "cloudinary";
 
 const app = express();
 
-// ✅ Body parser
+//   parser
 app.use(express.urlencoded({ extended: true }));
 
-// ✅ View engine
+//   engine
 app.set("view engine", "ejs");
 
-// ✅ MongoDB Connect
+//  Connect
 mongoose
   .connect(
-    "mongodb://raunak:1234@ac-u2hztlu-shard-00-00.z9xoaim.mongodb.net:27017,ac-u2hztlu-shard-00-01.z9xoaim.mongodb.net:27017,ac-u2hztlu-shard-00-02.z9xoaim.mongodb.net:27017/nodejs?ssl=true&replicaSet=atlas-ggardl-shard-0&authSource=admin&retryWrites=true&w=majority"
+    "process.env.MONGOURI
   )
   .then(() => {
     console.log("Mongoose connected Successfully");
@@ -24,13 +24,13 @@ mongoose
     console.log(err);
   });
 
-// ❌ react import hata diya
+//  
 
-// ✅ Cloudinary config
+//   config
 cloudinary.config({
-  cloud_name: "dwfix3h3x",
-  api_key: "275619265888163",
-  api_secret: "OCfpYPOIHR9kc-j38ZatbQZGaaw",
+  cloud_name: "process.env.CLOUDNAME",
+  api_key: process.env.SECRETKEY
+  api_secret: process.env.SEcRET
 });
 
 // Render Login
