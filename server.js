@@ -33,17 +33,17 @@ cloudinary.config({
   api_secret: process.env.SEcRET
 });
 
-// Render Login
+//  Login
 app.get("/", (req, res) => {
   res.render("Login.ejs", { url: null });
 });
 
-// Render Register
+//  Register
 app.get("/register", (req, res) => {
   res.render("Register.ejs", { url: null });
 });
-
-// ✅ Multer storage
+e
+// Multer storage
 const storage = multer.diskStorage({
   destination: "./public/uploads",
   filename: function (req, file, cb) {
@@ -54,7 +54,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage: storage });
 
-// ✅ Schema
+//
 const UserSchema = new mongoose.Schema({
   name: String,
   email: String,
@@ -66,7 +66,7 @@ const UserSchema = new mongoose.Schema({
 
 const User = mongoose.model("cloudinary", UserSchema);
 
-// ✅ Register Route
+// Register Route
 app.post("/register", upload.single("file"), async (req, res) => {
   const file = req.file; // FIX
   const { name, email, password } = req.body;
@@ -87,7 +87,7 @@ app.post("/register", upload.single("file"), async (req, res) => {
   res.redirect("/");
 });
 
-// ✅ Login Route
+//  Login Route
 app.post("/login", async (req, res) => {
   const { email, password } = req.body;
 
